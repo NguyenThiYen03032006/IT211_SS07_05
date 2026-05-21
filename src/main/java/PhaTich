@@ -1,0 +1,18 @@
+1. Thiết kế luồng xử lý (Architecture Flow)
+Sơ đồ tuần tự xử lý yêu cầu (Request Flow):
+Client -> Controller -> Aspect (AOP) -> Service ->Database
+
+Tầng Controller:
+Tiếp nhận HTTP Request từ phía Client.
+Thực hiện validate dữ liệu cơ bản (nếu có bằng @Valid).
+Chuyển tiếp dữ liệu (DTO) vào tầng Service.
+Trả về HTTP Response chuẩn hóa.
+
+Tầng AOP (Aspect)
+Đóng vai trò là "màng lọc" giám sát trước khi Service chạy (@Before hoặc @Around).
+Kiểm tra số tiền giao dịch: Nếu số tiền >10.000 USD, chặn lại và ném ra HighRiskException.
+Thực hiện ghi log (logging) và kiểm toán (auditing) giao dịch tự động.
+
+Tầng Service
+Chỉ chứa logic nghiệp vụ cốt lõi duy nhất: Cập nhật số dư/trạng thái giao dịch vào cơ sở dữ liệu.
+Hoàn toàn không chứa code kiểm tra logic rủi ro hay ghi log thủ công.
